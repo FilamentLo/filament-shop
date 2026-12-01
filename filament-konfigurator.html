@@ -526,15 +526,16 @@ const WHATSAPP_NR  = '4915206985806';           // ← HIER ANPASSEN
 */
 
 const PREISE = {
-  'PLA':   { 'Colido': 12, 'Geetech': 12, 'Professional Lab': 12, 'Bambu Lab': 17 },  // ← Bambu Lab Preis anpassen
+  'PLA':   { 'Colido': 12, 'Geetech': 12, 'Professional Lab': 12, 'Bambu Lab': 18 },  // ← Bambu Lab Preis anpassen
   'PLA Sparkly': { 'Geetech': 15, 'Professional Lab': 15 },  // ← Sparkly-Preis
-  'PETG':  { 'Colido': 12, 'Geetech': 12, 'Professional Lab': 12, 'Bambu Lab': 17 },
-  'PETG Matt': { 'Bambu Lab': 17 },
+  'PETG':  { 'Colido': 12, 'Geetech': 12, 'Professional Lab': 12, 'Bambu Lab': 18 },
+  'PETG Matt': { 'Bambu Lab': 18 },
   'TPU':   { 'Geetech': 15, 'Professional Lab': 15 },
-  'ABS':   { 'Geetech': 13, 'Professional Lab': 13, 'Bambu Lab': 17 },
+  'ABS':   { 'Geetech': 13, 'Professional Lab': 13, 'Bambu Lab': 18 },
   'ABS GF': { 'Bambu Lab': 30 },  // ← ABS Glasfaser
+  'PC':     { 'Bambu Lab': 50 },  // ← Polycarbonat (Bambu Lab)
   'PLA Silk':  { 'Geetech': 14 },
-  'PLA Matt':  { 'Geetech': 14 },
+  'PLA Matt':  { 'Geetech': 14, 'Bambu Lab': 18 },
   'PLA CF':    { 'Colido': 19 },
   'PETG CF':   { 'Colido': 19 },
   'PLA Holz':   { 'Geetech': 15 },
@@ -553,7 +554,7 @@ const HERSTELLER_NUR = {
   'Jayoo': ['PLA LW Aero'],
   'Professional Lab': ['PLA', 'PLA Sparkly', 'PETG', 'TPU', 'ABS', 'ASA'],
   'Smart Print': ['ASA GF'],
-  'Bambu Lab': ['PLA', 'PETG', 'PETG Matt', 'ABS', 'ABS GF'],
+  'Bambu Lab': ['PLA', 'PLA Matt', 'PETG', 'PETG Matt', 'ABS', 'ABS GF', 'PC'],
 };
 function herstellerErlaubt(her, mat) {
   return HERSTELLER.includes(her) && (!HERSTELLER_NUR[her] || HERSTELLER_NUR[her].includes(mat));
@@ -612,6 +613,7 @@ const matInfo = {
   'ASA GF':   { desc: 'Glasfaser verstärkt', detail: 'ASA mit Glasfaser – sehr steif, maßhaltig, UV- und hitzebeständig. Druck bei 230–260 °C, gehärtete Düse empfohlen. Smart Print.', special: true },
   'PETG Matt': { desc: 'Mattes PETG', detail: 'Robust wie PETG, aber mit mattem, edlem Finish. Bambu Lab.' },
   'ABS GF':   { desc: 'Glasfaser verstärkt', detail: 'ABS mit Glasfaser – steif, maßhaltig und hitzebeständig. Gehärtete Düse empfohlen. Bambu Lab.', special: true },
+  'PC':       { desc: 'Extrem zäh & hitzebeständig', detail: 'Polycarbonat – sehr schlagfest und temperaturbeständig bis ca. 115 °C. Für belastete technische Teile. Druck bei 260–280 °C, Gehäuse empfohlen. Bambu Lab.', special: true },
 };
 
 /* ════════════════════════════════════════════════════════════════
@@ -715,6 +717,9 @@ const SKU_HEX = {
   'GEE-PLA-MT-SW':'#1E1E1E','GEE-PLA-MT-WE':'#E6E3DC','GEE-PLA-MT-BL':'#263355','GEE-PLA-MT-GR':'#8C8C8A','GEE-PLA-MT-BR':'#6A4632',
   'GEE-PLA-MT-HAT':'#D9A866','GEE-PLA-MT-OGRÜ':'#3A4630','GEE-PLA-MT-SGR':'#B8B6B0','GEE-PLA-MT-GRÜ':'#4A5640','GEE-PLA-MT-ORA':'#B8603C',
   'GEE-PLA-MT-DGR':'#2E3236',
+  // Bambu Lab (neue Farben Bestellung 30.11.2026 – Näherungswerte, mit Foto genauer bestimmen)
+  'BBL-PLA-MT-MBL':'#0B5C9E','BBL-PLA-MT-NGR':'#6E7174','BBL-PLA-MT-WE':'#EEE9DC','BBL-PLA-MT-ANT':'#2B2D2F','BBL-PLA-MT-RO':'#C8281E',
+  'BBL-PLA-BGR':'#5B6B7C','BBL-PETG-MBL':'#6E93B4','BBL-PC-STR':'#2A2A2E',
   // PLA Holz / Marmor
   'GEE-HOLZ-BR':'#9A8366','GEE-HOLZ-BW':'#7E6650','GEE-HOLZ-RO':'#6A3A2A','GEE-HOLZ-EB':'#2E2622','GEE-HOLZ-PO':'#B9A786',
   'GEE-MAR-GR':'#C4C6C8','GEE-MAR-BL':'#C2CAD4',
@@ -829,7 +834,7 @@ let cart = [];
 const MAT_REIHENFOLGE = [
   'PLA', 'PLA Matt', 'PETG', 'PETG Matt', 'TPU', 'ABS', 'ASA',
   'PLA Silk', 'PLA Sparkly', 'PLA Marmor', 'PLA Holz', 'PLA Glow', 'PLA CF', 'PETG CF', 'ASA GF', 'ABS GF',
-  'PLA LW Aero',
+  'PC', 'PLA LW Aero',
 ];
 function getMaterials() {
   const pos = m => { const i = MAT_REIHENFOLGE.indexOf(m); return i < 0 ? 999 : i; };
